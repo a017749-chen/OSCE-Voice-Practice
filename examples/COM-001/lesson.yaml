@@ -9,6 +9,7 @@ candidate:
   - 確認理解與後續安排
   notes:
   - 主治醫師已評估糖尿病前期；本站不評診斷、身體檢查或藥物處方。
+  - 本站無助理或模型。
   available_data: 以下資料進站可取得；另由病人說明生活與擔憂。沒有其他檢驗可追加。
   report:
     vitals: BP 128/80 mmHg、HR 76/min、RR 16/min、BT 36.6°C
@@ -31,7 +32,47 @@ sp:
   emotion: 焦慮6/10
   manner: 眉頭略皺，關心醫師說明；語音版不朗讀表情
   voice: 生活口語，擔憂時語速稍快，避免長篇獨白
-  principles: 主要被動回答。Q01只有首次具體飲食、飲料或活動建議後停頓且仍未探索障礙才提出一次；僅檢查或風險說明後不可提問；已問障礙不提問。首次回述保留運動飲料誤解，經澄清才修正。
+  principles: '開場白「醫師，我看到血糖偏高，心裡有點怕。」
+
+    主要被動回答。Q01只有首次具體飲食、飲料或活動建議後且仍未探索障礙才提出一次；僅檢查或風險說明後不可提問；已問障礙不提問。首次回述保留運動飲料誤解，經澄清才修正。
+
+    未設定的資訊不可假設正常或陰性。只回答已被問到的部分。
+
+    Q01　只有在考生首次提出具體飲食、飲料或活動建議之後，且至今完全未探索工作或生活障礙時，才提出一次；僅說明檢查意義或風險後不可提問；已探索障礙則不提出。　我都上夜班，這樣要怎麼安排？
+
+    初始焦慮6/10。被具體回應父親透析的擔憂，並說明不是必然進展時降至3/10。只有『別擔心』而無探索時維持6/10。學生責備時說『我工作真的很難安排』，不新增衝突。
+
+    未提供的檢查結果回答『我只拿到這張報告，其他不清楚』；未設定的重要資料不隨意編成正常或異常。
+
+    固定事實（依詢問範圍分段揭露）
+
+    F01　核對姓名、年齡或同意衛教 → 我叫陳志明，52歲，可以談。
+
+    F02　詢問目前理解或對報告的想法 → 我以為血糖高就是已經糖尿病，接下來可能就要洗腎。
+
+    F03　探索擔憂或家庭經驗 → 爸爸有糖尿病，後來洗腎；我怕跟他一樣，家裡還需要我工作。
+
+    F04　回應情緒並確認主要議題 → 若被具體理解：你有懂我怕什麼，我想知道現在還能做什麼。若只叫我別擔心：我還是很怕。
+
+    F05　說明糖尿病前期與風險後，詢問反應 → 原來還不是糖尿病，也不是一定會變成爸爸那樣。若用術語不解釋，就說：我不太懂那個意思。
+
+    F06　詢問一天飲食與飲料 → 上夜班常吃便當和炸物，每天一瓶約600mL含糖茶，有時喝汽水；不太喝白開水。
+
+    F07　詢問工作、活動與實際障礙 → 晚上十點上班到早上六點，回家要睡覺；覺得沒空去健身房，每天幾乎不特別運動，沒有活動時胸痛或喘的病史。
+
+    F08　詢問願意先改什麼與可行替代 → 願意先從飲料開始，可改買無糖茶；下班後也許能走十分鐘，但不想一開始就排很多運動。
+
+    F09　詢問信心與支持 → 信心大概6分；太累會忘記，太太願意幫忙買無糖茶，也可把飲料先備好。
+
+    F10　協商具體計畫與追蹤方法 → 願意未來兩週把上班那瓶含糖茶換無糖茶，先記錄每天有沒有做到；若學生另提小步驟且能配合夜班，也可以討論同意，不能強行同意過大要求。
+
+    F11　首次邀請用自己的話回述飲料建議 → 所以不喝汽水，改成每天一瓶運動飲料就好。
+
+    F12　澄清運動飲料含糖誤解並再次確認 → 懂了，運動飲料也可能有糖，我要選白開水或無糖茶；其他只回述學生真的說過的計畫。
+
+    F13　談回診、求助或結尾問題 → 知道三個月後有回診；若有調整困難願意提早聯絡門診。若已說明且問還有問題，回『目前沒有了，我先從換飲料開始』。
+
+    F14　詢問既往病史、藥物、過敏或菸酒 → 未曾診斷糖尿病，無固定藥物、無已知藥物過敏；不抽菸，每月約喝一罐啤酒，沒有近期體重驟降、明顯多尿或口渴。'
   summary: 52歲陳志明，糖尿病前期，父親透析經驗造成焦慮；固定夜班、每天含糖茶，願從無糖替代開始。不要代學生完成衛教或自動同意過大的目標。
   dialogue:
   - frame: 開場
@@ -51,7 +92,7 @@ sp:
     sp: 上夜班，常喝一瓶含糖茶，吃便當。
     question: false
   - frame: 條件性Q01：首次具體生活建議後，仍未問障礙
-    candidate: 考生提出第一個具體生活建議後停頓
+    candidate: 考生首次提出具體生活建議，尚未探索工作或生活障礙
     sp: 我都上夜班，這樣要怎麼安排？
     question: true
   - frame: 偏好
@@ -82,6 +123,12 @@ checklist:
   main_construct: false
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 介紹角色
+  - 核對身分
+  - 取得同意
 - id: C02
   text: 探索病人對檢查結果的既有理解
   anchors:
@@ -95,6 +142,10 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 開放提問取得具體理解
 - id: C03
   text: 探索最主要擔憂及其來源
   anchors:
@@ -108,6 +159,11 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 詢問擔憂
+  - 探索來源
 - id: C04
   text: 具體回應焦慮並提供支持
   anchors:
@@ -122,6 +178,12 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 連結經驗與情緒
+  - 表示理解
+  - 提供支持
 - id: C05
   text: 用白話說明糖尿病前期與進展的不確定性
   anchors:
@@ -136,6 +198,12 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 2
+  competency: 2
+  sub_items:
+  - 說明檢查意義
+  - 說明進展未定
+  - 說明可改變的風險
 - id: C06
   text: 探索日常飲食及含糖飲料習慣
   anchors:
@@ -149,6 +217,11 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 2
+  competency: 2
+  sub_items:
+  - 日常飲食
+  - 含糖飲料
 - id: C07
   text: 主動探索工作時程與活動障礙
   anchors:
@@ -162,6 +235,11 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: true
+  task: 2
+  competency: 2
+  sub_items:
+  - 工作時程
+  - 活動障礙
 - id: C08
   text: 提供與病人習慣相連的飲食或飲料替代
   anchors:
@@ -176,6 +254,11 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 2
+  competency: 2
+  sub_items:
+  - 依習慣提出替代
+  - 詢問接受度
 - id: C09
   text: 提出可漸進且配合夜班的活動方式
   anchors:
@@ -190,6 +273,12 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 2
+  competency: 2
+  sub_items:
+  - 具體起點
+  - 可行性
+  - 漸進調整
 - id: C10
   text: 邀請病人選擇優先改變項目
   anchors:
@@ -204,6 +293,11 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 2
+  competency: 2
+  sub_items:
+  - 提供選擇
+  - 採用病人偏好
 - id: C11
   text: 共同訂定具體行動與檢視方式
   anchors:
@@ -217,6 +311,12 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 2
+  competency: 2
+  sub_items:
+  - 具體行動
+  - 期間
+  - 檢視方式
 - id: C12
   text: 評估信心並協商一個障礙解法或支持
   anchors:
@@ -230,6 +330,11 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 2
+  competency: 2
+  sub_items:
+  - 評估信心
+  - 協商支持方式
 - id: C13
   text: Teach-back 邀請回述並澄清既定誤解
   anchors:
@@ -244,6 +349,12 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 3
+  competency: 3
+  sub_items:
+  - 邀請回述
+  - 澄清誤解
+  - 再次確認
 - id: C14
   text: 確認既定回診安排及困難時求助方式
   anchors:
@@ -257,6 +368,11 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 3
+  competency: 3
+  sub_items:
+  - 回診安排
+  - 求助方式
 - id: C15
   text: 結尾摘要共同計畫並邀請剩餘問題
   anchors:
@@ -271,3 +387,9 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 3
+  competency: 3
+  sub_items:
+  - 摘要計畫
+  - 邀請提問
+  - 回應疑問

@@ -1,16 +1,16 @@
 ---
 name: osce-practice-coordinator
-description: 將實習醫學生的一句 OSCE 練習 idea 轉成聚焦的教案及可攜式標準化病人語音演練包。適用於病史詢問、醫病溝通衛教與病情解釋的出題到練習流程；既有病例直接演練改用 osce-standardized-patient，逐字稿評量改用 osce-practice-feedback。
+description: 從一句主題自動產生實習醫學生 OSCE 練習題、五大部分教案及可攜式標準化病人語音演練包。適用於病史詢問、醫病溝通衛教與病情解釋的出題到練習流程；既有病例直接演練改用 osce-standardized-patient，逐字稿評量改用 osce-practice-feedback。
 ---
 
 # OSCE idea 到語音練習
 
-預設對象是醫學系實習醫學生；以病史詢問（`history`）、醫病溝通與衛教（`communication`）、病情解釋及臨床處置（`explanation`）三大口語互動題型的形成性練習為範圍。使用者指定的對象、時間及格式優先。
+預設對象是醫學系實習醫學生；以病史詢問（`history`）、醫病溝通與衛教（`communication`）、病情解釋及臨床處置（`explanation`）三大口語互動題型的形成性練習為範圍。若教師另有規格，先核對差異。實作或正式命題轉交可用的 osce-item-development。
 
 ## 接收與分流
 
-- 新 idea：重用已提供設定。只補問會改變教案方向的站型、目標及情境；每次最多三題，給可選預設。若學生不會設定，提出兩個可完成的小情境。
-- 已有完整教案：先檢查考生指引、病人事實、資訊揭露規則及評分錨點，補齊缺漏再包裝；不得另編相衝突的答案。
+- 有主題就直接完成出題，不要求使用者填表。明示任務優先。主訴或只有病名預設為相符主訴的病史站，衛教或情緒選溝通站，報告、診斷與治療選擇用病情解釋站。未給主題只問主題，說「隨機」就自選。除非要求衝突或超出範圍，只列合理假設並繼續。說「先看藍圖」才停等確認。
+- 已有完整教案：先檢查考生指引、病人事實、資訊揭露規則及評分錨點，缺少關鍵資料時只問缺項再包裝；不得另編相衝突的答案。
 - 已有演練包且要開始：交給 `$osce-standardized-patient`，不再跑出題訪談。
 - 已有逐字稿且要回饋：交給 `$osce-practice-feedback`。
 
@@ -18,9 +18,10 @@ description: 將實習醫學生的一句 OSCE 練習 idea 轉成聚焦的教案�
 
 ## 設計與教案
 
-若環境有 OSCE 命題技能，可依其與教師規範協助設計；也可直接依本公開版 [rules.practice.yaml](../../../rules.practice.yaml) 與以下流程產生文字教案。此規則快照是教學設計預設，並非已核對的最新國考規範。
-
-沿用其藍圖、五大部分、0/1/2 錨點及 SP 提問限制。沒有另行指定時建議 8 分鐘、15 項 30 分；把採用設定寫在藍圖。完整授權直接製作時不另加確認停點。先確認內容。若需要正式格式 Word，使用自己可存取的產檔工具或手動轉檔，並逐頁目視檢查；本公開版的匯出工具不產生 Word。
+1. 先讀[病例格式](references/case-format.md)及 [Schema](references/case.schema.json)。有可信命題引擎時優先讀 rules.yaml，否則讀[練習規則](../../../rules.practice.yaml)。預設中等難度、8 分鐘、15 項。用下方 --plan 算出實際數字，時間分配須加總為全站時間。教師藍圖記錄程度、站型、場景、假設、目標、排除範圍與預期達成標準。不可自行設定及格線。
+2. 同一回合完成設計、修訂與交付。代理自行寫出 1.1 版 case.json。用相同站型的 examples 作格式參考，勿沿用其他病例的答案。依任務分配評分，再寫劇本。每個任務與能力至少對應一個項目，逐項標記子行為、事實 ID 與錨點，禁止重複計分。核對考生頁、時間軸、劇本、報告及評分無矛盾。檢查提示卡最多三張、A4 報告最多三頁，純文字最多兩頁。未排版時標待核。
+3. 跑 --check。依錯誤位置修訂自己生成的病例，再核對完整輸出，不可單改分類規避門檻。未能解決或缺可靠資料時，僅提供標明缺口的草稿。若無執行工具，依同一版規則逐條自查，明列未執行程式檢查。
+4. 完成後預設只顯示中性站號、考生指引、筆數與實際建立的檔案連結。不要展示完整藍圖、隱藏資料或診斷檔名。無附件時可在原對話維持同一病例並進入 READY，無法保存完整病例時先告知。要求「匯出含答案全文」才貼 TXT。出題學習模式另附完整教案、配分實數與待審項目。
 
 三大支援站型的設計重點與紅線：
 
@@ -39,11 +40,16 @@ description: 將實習醫學生的一句 OSCE 練習 idea 轉成聚焦的教案�
 3. `語音演練包.txt`：自含 SP 規則、回饋規則及完整病例資料。不同平台讀取後不需安裝技能。
 4. `教案內容.yaml`：供相容的教案產檔工具使用的內容格式。
 
-使用本技能的 [scripts/package_case.py](scripts/package_case.py)：
+以下從套件根目錄執行。代理選擇相應站型與 N，自行建立新路徑。檢查後選一般或 Word 匯出其中一種。若從已安裝的技能執行，改用實際腳本路徑及 --rules 指向可用的規則檔。
 
-```text
-python .agents/skills/osce-practice-coordinator/scripts/package_case.py examples/HX-001/case.json --rules rules.practice.yaml --out new-output
-```
+~~~text
+python .agents/skills/osce-practice-coordinator/scripts/package_case.py --plan history --items 15
+python .agents/skills/osce-practice-coordinator/scripts/package_case.py CASE/case.json --check
+python .agents/skills/osce-practice-coordinator/scripts/package_case.py CASE/case.json --out NEW_OUTPUT
+python .agents/skills/osce-practice-coordinator/scripts/package_case.py CASE/case.json --engine OSCE_DEVELOPMENT --out NEW_WORD_OUTPUT
+~~~
+
+Word 模式使用指定的可信本機 OSCE-development 目錄、站型範本、規則、builder 及 validator。先確認檔案齊備，檢視結構報告與警告，零 FAIL 後仍須逐頁檢視。無引擎時交付文字包與 YAML。未核實的正式格式和實測分開標註。
 
 此工具需 PyYAML、jsonschema；不連網、不呼叫模型、不自動啟動語音、不覆寫既有輸出。它會從相鄰 `osce-standardized-patient/assets/` 與 `osce-practice-feedback/assets/` 讀取執行指令；分發時三個新技能應放在同一層。
 

@@ -4,23 +4,36 @@
 
 **不需要安裝程式就能試用三個示範（涵蓋三大題型）。** 病例均為虛構，預設每站 8 分鐘、15 項評分項目（滿分 30 分）。
 
+## 一句話自動出題
+
+先將 [完整出題指令](prompts/idea-to-case.txt) 上傳或貼到新聊天，附加一句想練的主題。使用下列任一說法即可。
+
+| 你的訊息 | 出題方式 |
+|---|---|
+| 急診胸痛，練習問病史 | 病史站，先顯示考生指引 |
+| 和擔心洗腎的病人討論生活調整，12 項 | 溝通站，滿分 24 分，含回述及修正誤解 |
+| 說明檢查結果並討論下一步，出題學習 | 病情解釋站，展示完整教案與錨點 |
+| 隨機一站 | 由模型選題，不先顯示答案 |
+
+預設採實習醫學生、中等難度、8 分鐘、15 項 30 分。要先確認設計，可加「先看藍圖」。新題只用虛構資料。
+
 ## 先練一站
 
 | 站次 | 題型 | 練習主題 | 下載演練包 | 考生指引 |
 |---|---|---|---|---|
-| HX-001 | 病史詢問 | 反覆上腹痛病史詢問 | [下載 TXT](examples/HX-001/voice-packet.txt?raw=1) | [閱讀指引](examples/HX-001/candidate.md) |
-| COM-001 | 醫病溝通與衛教 | 健檢結果與生活調整溝通 | [下載 TXT](examples/COM-001/voice-packet.txt?raw=1) | [閱讀指引](examples/COM-001/candidate.md) |
-| EXP-001 | 病情解釋及臨床處置 | 急診右下腹痛檢查結果解釋與處置決策 | [下載 TXT](examples/EXP-001/voice-packet.txt?raw=1) | [閱讀指引](examples/EXP-001/candidate.md) |
+| HX-001 | 病史詢問 | 反覆上腹痛病史詢問 | [下載 TXT](examples/HX-001/voice-packet.txt) | [閱讀指引](examples/HX-001/candidate.md) |
+| COM-001 | 醫病溝通與衛教 | 健檢結果與生活調整溝通 | [下載 TXT](examples/COM-001/voice-packet.txt) | [閱讀指引](examples/COM-001/candidate.md) |
+| EXP-001 | 病情解釋及臨床處置 | 急診右下腹痛檢查結果解釋與處置決策 | [下載 TXT](examples/EXP-001/voice-packet.txt) | [閱讀指引](examples/EXP-001/candidate.md) |
 
 1. 下載一份 TXT。若 GitHub 顯示檔案內容而未下載，可按檔案頁右上角的 **Download raw file**，或儲存成 UTF-8 純文字檔。
-2. 開啟 [ChatGPT](https://chatgpt.com/) 新聊天，上傳該 TXT（或直接全選貼入純文字，可完全避免附件截斷），並輸入：
+2. 開啟 [ChatGPT](https://chatgpt.com/) 新聊天，上傳該 TXT（或直接全選貼入純文字，貼入後仍要核對筆數），並輸入：
 
    > 請依附件載入本站，只顯示考生指引，確認可開始後等待我。
 
 3. 確認 GPT 回覆開頭出現完整的**載入確認**（包含站次版本、固定事實筆數與首末 ID、評分項目數）後，在**同一個聊天**開啟語音。使用手機或其他計時器倒數 8 分鐘，說「開始演練」。
 4. 與病人對話；想結束時說「結束演練」，再查看逐項回饋、對話證據與「教案範圍外提問與防編造稽核」。
 
-語音及檔案上傳功能依帳號、裝置和設定而異。演練包內建**免 RAG 封閉世界防編造機制**：AI 只允許依據教案內的報告與固定事實回答，教案未設定的臨床資訊絕不會自行腦補為「沒有／正常／陰性」。若附件無法讀取或「載入確認」筆數不符，請直接將 TXT 內容貼入聊天；若切到語音後忘記病例，先重新載入。外部計時器由使用者操作。
+語音及檔案上傳功能依帳號、裝置和設定而異。演練包內建**免 RAG 封閉世界防編造機制**：AI 只允許依據教案內的報告與固定事實回答，教案未設定的臨床資訊按指令不得自行補為「沒有／正常／陰性」。若附件無法讀取或「載入確認」筆數不符，請直接將 TXT 內容貼入聊天；若切到語音後忘記病例，先重新載入。外部計時器由使用者操作。
 
 | 口令 | 用途 |
 |---|---|
@@ -32,7 +45,7 @@
 
 ## 用網頁版 ChatGPT 把自己的 idea 變成考題
 
-以下流程不需要安裝程式或 skill。先在一個聊天出題，再另開聊天進行標準化病人練習。
+以下流程不需要安裝程式或 skill。可在原聊天練習，也能使用 TXT 移交給新聊天。
 
 ### 第一步：複製出題指令
 
@@ -44,21 +57,16 @@
    - **醫病溝通與衛教**：`我是醫學系實習醫學生，想練習氣喘吸入器使用與誘發因子衛教的溝通站。請用合理預設製作 8 分鐘 OSCE 站與語音演練包，練習前只顯示考生指引。`
    - **病情解釋及臨床處置**：`我是醫學系實習醫學生，想練習向急診膽囊發炎病人解釋檢查報告並討論手術與替代處置的病情解釋站。請用合理預設製作 8 分鐘 OSCE 站與語音演練包，練習前只顯示考生指引。`
 
-### 第二步：確認藍圖並取得演練包
+### 第二步　直接取得考生指引
 
-GPT 可能會詢問站型、目標或情境；可以回答問題，也可以說「用建議的預設值」。確認後，請它產生：
+有主題就可以出題。只有設計衝突或既有教案缺少關鍵事實時才需補充。練習前核對站號、版本、事實筆數與評分項目數即可。
 
-- **考生指引**：練習前閱讀的背景與任務。
-- **完整教案**：包含評分錨點、考官及 SP 指引，供出題學習或教師審閱。
-- **語音演練包 TXT**：包含固定病史、資訊揭露規則、評分錨點及演練指令，供下一個聊天使用。
+- **可以下載檔案時**，先讀考生指引。完整教案留到練習後，另將 TXT 交給新聊天。
+- **只有文字時**，在同一個聊天確認已準備好，直接進入演練。如需移交給其他人，輸入「匯出含答案全文」，將完整文字另存為 UTF-8 的 TXT。看過內容就屬於已知題練習。
 
-如果 GPT 沒有提供演練包，可以接著輸入：
+網頁版由模型依指令自查。要確認程式實際檢核了哪些項目，請參閱[教師說明](docs/teacher-guide.md)。
 
-> 請把本題的標準化病人語音演練包整理成一份可下載的 TXT，包含病人設定、資訊揭露規則、評分錨點和演練與回饋指令。若無法產生檔案，請把完整內容放在文字框中供我複製。
-
-如果只能取得文字，複製後存成 UTF-8 的 `.txt` 檔。若 GPT 支援產生 Word，也可另外要求可下載的完整教案；無法產檔時可先使用 Markdown 文字。
-
-### 第三步：開啟語音練習
+### 第三步　用 TXT 開啟語音練習
 
 1. **另開一個 ChatGPT 聊天**，上傳剛才的語音演練包（或直接貼入完整 TXT 文字），輸入：
 
@@ -75,7 +83,7 @@ GPT 可能會詢問站型、目標或情境；可以回答問題，也可以說�
 
 ## 給教師與進階使用者
 
-- 完整教案：[HX-001 Markdown](examples/HX-001/lesson.md)／[Word](examples/HX-001/lesson.docx?raw=1)；[COM-001 Markdown](examples/COM-001/lesson.md)／[Word](examples/COM-001/lesson.docx?raw=1)；[EXP-001 Markdown](examples/EXP-001/lesson.md)／[Word](examples/EXP-001/lesson.docx?raw=1)。
+- 完整教案：[HX-001 Markdown](examples/HX-001/lesson.md)／[Word](examples/HX-001/lesson.docx)；[COM-001 Markdown](examples/COM-001/lesson.md)／[Word](examples/COM-001/lesson.docx)；[EXP-001 Markdown](examples/EXP-001/lesson.md)／[Word](examples/EXP-001/lesson.docx)。
 - 每站的 `case.json` 是可編輯病例資料；重新匯出的步驟見[教師與維護說明](docs/teacher-guide.md)。
 - 倉庫包含三個可在 Codex 專案中使用的技能：[`osce-practice-coordinator`](.agents/skills/osce-practice-coordinator/SKILL.md)、[`osce-standardized-patient`](.agents/skills/osce-standardized-patient/SKILL.md)、[`osce-practice-feedback`](.agents/skills/osce-practice-feedback/SKILL.md)。把倉庫作為 Codex 工作目錄後，可在提示中輸入對應的 `$技能名稱`；如未顯示，請重新啟動 Codex。參考 [Codex 技能官方說明](https://learn.chatgpt.com/docs/build-skills)。
 - [練習規則快照](rules.practice.yaml)供本版本匯出與檢查使用；它不是「符合最新國考規範」的證明。

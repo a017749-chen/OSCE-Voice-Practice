@@ -1,0 +1,26 @@
+
+station.docx  [explanation]
+  PASS  A4 紙張：21.0×29.7 cm
+  PASS  邊界 2.0 cm：2.00、2.00、2.00、2.00
+  PASS  五大部分齊全且依序
+  PASS  部分標題 20pt
+  PASS  站型可辨識：病情解釋及臨床處置
+  PASS  告示牌站次號 48pt：[48.0]
+  PASS  告示牌病患資訊 36pt：[36.0]
+  PASS  告示牌病患資訊 ≤30 字：13 字
+  PASS  考生指引本體 26pt：[26.0]
+  PASS  測驗主題 ≤3 個 ●：3 個
+  PASS  測驗主題為紅色：3/3 個是紅色
+  PASS  背景資料 ≤30 字：17 字
+  PASS  評分項目 10–15 項：15 項
+  PASS  滿分＝N×2：30 分
+  PASS  ★ 2–5 項：4 項
+  PASS  對白表第一欄標題依官方範本
+  PASS  對白表第三欄標題依官方範本
+  PASS  對白表提問列 ≤2：1 列以問號結尾
+  PASS  Teach-back
+  PASS  表格總寬 ≤17.0 cm
+  PASS  表格有框線
+  PASS  無殘留 Unicode 逸出字面
+
+產檔後已做 Word 分頁預覽，詳見 docs/validation.md。仍待教師審閱。
