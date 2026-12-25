@@ -1,12 +1,12 @@
 {
-  "schema_version": "1.0",
-  "case_version": "1.0",
+  "schema_version": "1.1",
+  "case_version": "1.1",
   "fictional": true,
   "learner": "醫學系實習醫學生",
   "mode": "exam-practice",
   "validation": {
-    "structure": "產出後另見 QA 紀錄",
-    "text_roleplay": "產出後另見 QA 紀錄",
+    "structure": "已通過病例與 Word 結構檢核，詳見 docs/validation.md",
+    "text_roleplay": "1.1 版尚待重新試跑",
     "voice_live": "未實測",
     "teacher_review": "待教師審閱"
   },
@@ -19,15 +19,17 @@
     "objective": "在模擬門診中，蒐集反覆上腹痛的時序、鑑別線索與警訊，理解病人擔憂並完成可核對的摘要。",
     "core_task": "8 分鐘內完成聚焦病史與摘要；不要求確診、完整處置或身體檢查。",
     "competencies": [
-      "聚焦資訊蒐集 → H02–H04、H07、H10–H13 → 對應 F02–F05、F08、F11–F15。",
-      "辨識重要鑑別與警訊 → H05、H06、H08、H09 → F06、F07、F09、F10。",
-      "以病人為中心並整理資訊 → H01、H14、H15 → F01、F16 及前述事實。"
+      "聚焦蒐集病史",
+      "辨識鑑別線索與警訊",
+      "以病人為中心並核對資訊"
     ],
     "decisions": [
       "15 項、30 分；LQQOPERA 三群組 H02–H04，未超過 15 項時的四群組上限。",
       "共通項 H01 一項；★H05/H06/H08/H09 共四項，屬設計意圖。",
-      "預設考前練習；閱覽完整教案後標為已知題。所有身分與病程為虛構。"
-    ]
+      "預設考前練習；閱覽完整教案後標為已知題。所有身分與病程為虛構。",
+      "預估時間共 8 分鐘，開場 1 分鐘、聚焦病史 3 分鐘、警訊與相關病史 2 分鐘、病人觀點 1 分鐘、摘要核對 1 分鐘。尚待計時試跑。"
+    ],
+    "difficulty": "中"
   },
   "candidate": {
     "background": "你是門診實習醫學生，接待反覆上腹痛病人",
@@ -36,7 +38,8 @@
       "向病人摘要並確認資訊"
     ],
     "notes": [
-      "本站不評分身體檢查、診斷告知或治療處方。"
+      "本站不評分身體檢查、診斷告知或治療處方。",
+      "本站無助理或模型。"
     ],
     "available_data": "下列生命徵象與主訴進站即可取得；沒有檢驗或影像可追加。其他病史由考生詢問。",
     "report": {
@@ -172,7 +175,14 @@
         "generic": true,
         "main_construct": false,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 3,
+        "sub_items": [
+          "介紹角色",
+          "核對身分",
+          "取得同意"
+        ]
       },
       {
         "id": "H02",
@@ -189,7 +199,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": true,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 1,
+        "sub_items": [
+          "首發時間",
+          "次數",
+          "最近一次發作"
+        ]
       },
       {
         "id": "H03",
@@ -206,7 +223,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": true,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 1,
+        "sub_items": [
+          "位置",
+          "性質",
+          "放射"
+        ]
       },
       {
         "id": "H04",
@@ -223,7 +247,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": true,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 1,
+        "sub_items": [
+          "持續時間",
+          "與餐食關聯",
+          "緩解方式"
+        ]
       },
       {
         "id": "H05",
@@ -240,7 +271,13 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 2,
+        "sub_items": [
+          "發燒",
+          "寒顫"
+        ]
       },
       {
         "id": "H06",
@@ -257,7 +294,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 2,
+        "sub_items": [
+          "黃疸",
+          "深色尿",
+          "灰白便"
+        ]
       },
       {
         "id": "H07",
@@ -274,7 +318,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 1,
+        "sub_items": [
+          "噁心",
+          "嘔吐",
+          "進食耐受"
+        ]
       },
       {
         "id": "H08",
@@ -291,7 +342,13 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 1,
+        "sub_items": [
+          "黑便或血便",
+          "吐血"
+        ]
       },
       {
         "id": "H09",
@@ -308,7 +365,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 2,
+        "sub_items": [
+          "胸部不適",
+          "呼吸困難",
+          "活動關聯"
+        ]
       },
       {
         "id": "H10",
@@ -325,7 +389,13 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 1,
+        "sub_items": [
+          "相關疾病",
+          "先前檢查"
+        ]
       },
       {
         "id": "H11",
@@ -342,7 +412,14 @@
         "generic": false,
         "main_construct": false,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 1,
+        "sub_items": [
+          "用藥",
+          "保健品",
+          "過敏"
+        ]
       },
       {
         "id": "H12",
@@ -359,7 +436,14 @@
         "generic": false,
         "main_construct": false,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 1,
+        "sub_items": [
+          "飲酒量與頻率",
+          "吸菸",
+          "飲食"
+        ]
       },
       {
         "id": "H13",
@@ -376,7 +460,13 @@
         "generic": false,
         "main_construct": false,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 1,
+        "sub_items": [
+          "末次月經",
+          "懷孕可能"
+        ]
       },
       {
         "id": "H14",
@@ -393,7 +483,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 3,
+        "sub_items": [
+          "疾病想法",
+          "擔憂與回應",
+          "期待"
+        ]
       },
       {
         "id": "H15",
@@ -413,7 +510,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 2,
+        "competency": 3,
+        "sub_items": [
+          "時間型態",
+          "關鍵線索",
+          "邀請更正"
+        ]
       }
     ],
     "global_anchors": {

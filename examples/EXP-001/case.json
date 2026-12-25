@@ -1,12 +1,12 @@
 {
-  "schema_version": "1.0",
-  "case_version": "1.0",
+  "schema_version": "1.1",
+  "case_version": "1.1",
   "fictional": true,
   "learner": "醫學系實習醫學生",
   "mode": "exam-practice",
   "validation": {
-    "structure": "產出後另見 QA 紀錄",
-    "text_roleplay": "產出後另見 QA 紀錄",
+    "structure": "已通過病例與 Word 結構檢核，詳見 docs/validation.md",
+    "text_roleplay": "1.1 版尚待重新試跑",
     "voice_live": "未實測",
     "teacher_review": "待教師審閱"
   },
@@ -14,32 +14,35 @@
   "number": "3",
   "station_type": "explanation",
   "title": "急性闌尾炎病情解釋與處置決策",
-  "sign": "29歲女性，右下腹痛等待檢查結果",
+  "sign": "29歲女性，右下腹痛待報告",
   "design": {
     "objective": "在模擬急診診談室中，以白話說明急性非穿孔性闌尾炎的檢驗與影像意義，討論手術與非手術處置選項、風險及即時安全措施，並以共同決策與 teach-back 確認理解。",
     "core_task": "8 分鐘內完成病情解釋、治療選項與風險溝通及即時處置說明；不要求身體檢查或由實習醫學生代簽正式手術同意書。",
     "competencies": [
-      "建立關係、探索既有理解與回應擔憂 → E01、E02、E06 → F01、F02、F06、F07。",
-      "白話說明檢查結果、診斷與惡化風險 → E03–E05 → F03–F05。",
-      "說明治療選項、風險、即時處置與安全網 → E07–E11 → F08–F12。",
-      "共同決策、確認理解（Teach-back）與後續銜接 → E12–E15 → F10、F13–F16。"
+      "建立關係與探索病人觀點",
+      "解釋檢查、診斷與風險",
+      "討論選項與即時安全",
+      "共同決策與理解核對"
     ],
     "decisions": [
       "15項30分，共通項E01一項；★E05/E09/E11/E14四項。",
-      "允許主動提問Q01一題；僅在考生已完成診斷與手術建議說明並停頓，且尚未討論非手術選項或返家吃藥風險時觸發一次，對實際提示後的E09套用1分上限，避免開場追問直接餵給評分項目。",
+      "允許主動提問Q01一題；僅在考生已完成診斷與手術建議說明，且尚未討論非手術選項或返家吃藥風險時觸發一次，對實際提示後的E09套用1分上限，避免開場追問直接餵給評分項目。",
       "三個診斷與照護脈絡涵蓋主診斷、延誤穿孔風險及已協助排除之婦科與泌尿鑑別。",
-      "首次受邀回述時固定呈現『先喝水、帶口服消炎藥回家觀察，破掉再開刀』誤解分支，測試考生能否辨識禁食與穿孔風險並溫和澄清。"
-    ]
+      "首次受邀回述時固定呈現『先喝水、帶口服消炎藥回家觀察，破掉再開刀』誤解分支，測試考生能否辨識禁食與穿孔風險並溫和澄清。",
+      "E10 只評禁食、輸液與核對藥物過敏。最後進食時間、抗生素與止痛安排在本站不另計分。",
+      "預估時間共 8 分鐘，開場與探索理解 1 分鐘、說明檢查與診斷 2 分鐘、討論選項與安全措施 3 分鐘、共同決策與回述 2 分鐘。尚待計時試跑。"
+    ],
+    "difficulty": "中"
   },
   "candidate": {
-    "background": "你是急診實習醫學生，向病人說明檢查結果與處置",
+    "background": "你是急診實習醫學生，向病人說明病情",
     "tasks": [
-      "說明檢查結果與目前診斷",
-      "討論治療選項、風險與即時處置",
-      "確認理解並說明後續決策與追蹤流程"
+      "解釋檢查結果與診斷",
+      "討論處置選項、風險與安全",
+      "核對理解，說明下一步"
     ],
     "notes": [
-      "本站不評分身體檢查或技術操作；正式手術與麻醉同意書將由外科及麻醉團隊簽署。"
+      "不考身體檢查、操作或簽署同意書。無助理或模型。"
     ],
     "available_data": "以下急診檢驗與腹部電腦斷層結果進站即可取得；沒有其他檢查可現場追加。",
     "report": {
@@ -63,7 +66,7 @@
   },
   "patient": {
     "identity": "周品妤，29歲女性，國小三年級導師；所有資料均為虛構。",
-    "opening": "醫師，抽血跟電腦斷層報告出來了嗎，我右下腹還是悶悶地痛。",
+    "opening": "醫師，我在等檢查報告，右下腹還是悶悶地痛。",
     "unknown_response": "未設定的精確排刀時間或費用回答『這部分我還沒聽其他醫師說，可能要等外科醫師確認』；未設定的檢驗細節不自行編造正常或異常。",
     "emotion_rules": "初始焦慮6/10、右下腹痛4/10。若學生先關懷疼痛、用白話說明報告並具體理解帶班請假的難處，焦慮降至3/10；若只唸英文醫學術語或單向要求馬上開刀、忽略工作擔憂，焦慮維持6/10並表示『聽起來很突然，我還是很猶豫』，不擅自哭鬧或演成休克劇痛。",
     "teach_back": "只回述學生已說明的內容。首次受邀回述目前處置與注意事項時，固定帶出既定誤解：『所以我現在口渴可以先喝點水，等一下拿口服消炎藥回家觀察，真的破掉再來開刀就好』；若學生明確澄清目前必須禁食（連水都不能喝，改由點滴補充）且直接返家吃藥有惡化穿孔腹膜炎風險，才修正為『了解，現在要先禁食打點滴和抗生素，並等外科醫師一起確認治療方案，如果劇痛變嚴重或發高燒要馬上通知醫護』。沒說明過的項目不代為補全。"
@@ -121,7 +124,7 @@
     },
     {
       "id": "F11",
-      "trigger": "說明急診當下即時處置（禁食、點滴、抗生素、止痛）與詢問過敏或過去病史",
+      "trigger": "考生詢問過敏、過去病史、末次進食時間，或說明當下處置。只回答被問到或已說明的部分",
       "response": "好，我知道現在開始不能吃東西也不能喝水，要先打點滴跟抗生素；我以前沒生過大病，也沒有藥物或食物過敏，最後一次吃東西是六小時前。"
     },
     {
@@ -153,7 +156,7 @@
   "active_questions": [
     {
       "id": "Q01",
-      "trigger": "只有在考生已完成診斷與手術建議說明並停頓，且至今完全未提及非手術抗生素選項或為何不能直接帶藥返家時，才提出一次；開場或尚未說明診斷與手術前不可提問；考生已主動討論替代方案則不提出。",
+      "trigger": "只有在考生已完成診斷與手術建議說明，且至今完全未提及非手術抗生素選項或為何不能直接帶藥返家時，才提出一次；開場或尚未說明診斷與手術前不可提問；考生已主動討論替代方案則不提出。",
       "text": "醫師，我下禮拜還要帶班，一定要開刀嗎，能不能拿消炎藥回家吃就好？",
       "item_ids": [
         "E09"
@@ -178,7 +181,14 @@
         "generic": true,
         "main_construct": false,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 1,
+        "sub_items": [
+          "介紹角色",
+          "核對身分",
+          "關懷疼痛"
+        ]
       },
       {
         "id": "E02",
@@ -195,7 +205,13 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 1,
+        "sub_items": [
+          "探索既有理解",
+          "詢問期待"
+        ]
       },
       {
         "id": "E03",
@@ -212,7 +228,13 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 2,
+        "sub_items": [
+          "白話解釋發炎指標",
+          "解釋尿液與驗孕結果"
+        ]
       },
       {
         "id": "E04",
@@ -229,7 +251,13 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 2,
+        "sub_items": [
+          "描述影像",
+          "告知診斷"
+        ]
       },
       {
         "id": "E05",
@@ -247,7 +275,13 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 1,
+        "competency": 2,
+        "sub_items": [
+          "說明目前影像",
+          "說明延誤風險"
+        ]
       },
       {
         "id": "E06",
@@ -265,7 +299,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 2,
+        "competency": 1,
+        "sub_items": [
+          "手術擔憂",
+          "工作影響",
+          "具體同理"
+        ]
       },
       {
         "id": "E07",
@@ -282,7 +323,13 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 2,
+        "competency": 3,
+        "sub_items": [
+          "說明方法",
+          "說明目的"
+        ]
       },
       {
         "id": "E08",
@@ -299,7 +346,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 2,
+        "competency": 3,
+        "sub_items": [
+          "手術風險",
+          "麻醉風險",
+          "轉開腹的可能"
+        ]
       },
       {
         "id": "E09",
@@ -316,15 +370,21 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": true
+        "sp_prompted": true,
+        "task": 2,
+        "competency": 3,
+        "sub_items": [
+          "替代方案與不確定性",
+          "澄清返家限制"
+        ]
       },
       {
         "id": "E10",
-        "text": "說明急診當下即時處置（完全禁食、靜脈輸液、抗生素與止痛）並確認過敏史",
+        "text": "說明禁食範圍與輸液安排，並核對藥物過敏史",
         "anchors": {
-          "0": "未說明即時處置",
-          "1": "僅提禁食或打針其中部分項目，或未確認藥物過敏與最後進食時間",
-          "2": "完整說明禁食（含水）、點滴、抗生素與止痛安排，並確認藥物過敏或最後進食時點"
+          "0": "三項皆未做",
+          "1": "完成其中一至二項",
+          "2": "說明禁食含水、說明輸液安排，並主動核對藥物過敏史"
         },
         "fact_ids": [
           "F11"
@@ -333,7 +393,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 2,
+        "competency": 3,
+        "sub_items": [
+          "說明禁食含水",
+          "說明輸液安排",
+          "核對藥物過敏"
+        ]
       },
       {
         "id": "E11",
@@ -350,7 +417,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 2,
+        "competency": 3,
+        "sub_items": [
+          "症狀惡化",
+          "全身警訊",
+          "立即通知方式"
+        ]
       },
       {
         "id": "E12",
@@ -369,7 +443,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 2,
+        "competency": 4,
+        "sub_items": [
+          "連結病人考量",
+          "邀請表達偏好",
+          "尊重討論需求"
+        ]
       },
       {
         "id": "E13",
@@ -386,7 +467,14 @@
         "generic": false,
         "main_construct": false,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 3,
+        "competency": 4,
+        "sub_items": [
+          "說明角色界線",
+          "會診及同意流程",
+          "麻醉評估"
+        ]
       },
       {
         "id": "E14",
@@ -404,7 +492,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 3,
+        "competency": 4,
+        "sub_items": [
+          "邀請回述",
+          "澄清兩項誤解",
+          "再次確認"
+        ]
       },
       {
         "id": "E15",
@@ -422,7 +517,14 @@
         "generic": false,
         "main_construct": true,
         "lqqopera": false,
-        "sp_prompted": false
+        "sp_prompted": false,
+        "task": 3,
+        "competency": 4,
+        "sub_items": [
+          "摘要即時處置",
+          "交代下一步",
+          "邀請並回應疑問"
+        ]
       }
     ],
     "global_anchors": {
@@ -439,7 +541,7 @@
     "emotion": "焦慮6/10；目前右下腹痛4/10",
     "manner": "眉頭微蹙、語氣擔憂但可清楚對話；語音版不朗讀肢體動作",
     "voice": "自然生活口語，每次回答一至三短句，不主動背出醫學名詞",
-    "principles": "開場只問報告出來了沒，絕不主動先問『要不要開刀』或『手術有什麼風險』以免餵分。Q01僅在考生說完診斷與手術建議後停頓、且完全未談非手術選項或返家吃藥風險時才問一次。首次回述固定保留喝水與回家吃藥誤解，經澄清才修正。",
+    "principles": "開場只說正在等報告及仍有腹痛，絕不主動先問『要不要開刀』或『手術有什麼風險』以免餵分。Q01僅在考生說完診斷與手術建議後、且完全未談非手術選項或返家吃藥風險時才問一次。首次回述固定保留喝水與回家吃藥誤解，經澄清才修正。",
     "summary": "29歲周品妤，國小導師，急性非穿孔性闌尾炎。擔心麻醉手術與下週帶班請假，原本以為能拿藥回家。經清楚解釋與同理後願留院禁食接受點滴抗生素，並等先生與外科主治醫師確認手術。",
     "dialogue": [
       {
@@ -461,8 +563,8 @@
         "question": false
       },
       {
-        "frame": "條件性Q01：已說明診斷與手術後停頓，仍未談替代方案",
-        "candidate": "考生說明手術建議後停頓且未提替代選項",
+        "frame": "條件性Q01：已說明診斷及手術建議，仍未談替代方案",
+        "candidate": "考生已告知闌尾炎診斷、建議手術，且未提及其他選項或返家限制",
         "sp": "醫師，我下禮拜還要帶班，一定要開刀嗎，能不能拿消炎藥回家吃就好？",
         "question": true
       },

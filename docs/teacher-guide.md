@@ -23,27 +23,37 @@
 - COM-001：[NIDDK 糖尿病前期](https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance)，查閱於 2026-10-26。個案三個月回診為虛構情境設定，並非通用追蹤間隔。
 - EXP-001：[NIDDK 闌尾炎](https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis)，查閱於 2026-11-01。示範情境之檢驗影像數值與工作帶班脈絡為虛構設計。
 
-## 可重現匯出
+## 代理與匯出器如何分工
 
-以下步驟供願意使用命令列的教師或開發者；學生使用現有 TXT 演練包不需要執行。
+在 Codex 開啟解壓後的套件根目錄，輸入「$osce-practice-coordinator 急診胸痛，練問病史，12 項」。代理可自行規劃配分、撰寫虛構病例並呼叫匯出器。模型負責出題，Python 工具負責計數、交叉檢查和產檔。學生用 ChatGPT 網頁版時只需 prompts/idea-to-case.txt。
 
-```bash
-python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# macOS / Linux: source .venv/bin/activate
+網頁出題後若要轉入本機工具，請在出題學習模式附上 [病例 Schema](../.agents/skills/osce-practice-coordinator/references/case.schema.json) 和[欄位說明](../.agents/skills/osce-practice-coordinator/references/case-format.md)，請模型依 1.1 版輸出同一病例的完整 case.json。下載後用下方的 --check 檢查，修正錯誤再匯出。直接使用語音練習可略過這一步。
+
+## 教師重現匯出
+
+在套件根目錄中執行下列指令。第一行安裝文字匯出依賴，後三行可各自單獨使用。
+
+~~~text
 python -m pip install -r requirements.txt
-python .agents/skills/osce-practice-coordinator/scripts/package_case.py examples/HX-001/case.json --rules rules.practice.yaml --out output/HX-001
-python .agents/skills/osce-practice-coordinator/scripts/package_case.py examples/COM-001/case.json --rules rules.practice.yaml --out output/COM-001
-python .agents/skills/osce-practice-coordinator/scripts/package_case.py examples/EXP-001/case.json --rules rules.practice.yaml --out output/EXP-001
-python -m unittest discover -s tests -v
-```
+python .agents/skills/osce-practice-coordinator/scripts/package_case.py --plan history --items 12
+python .agents/skills/osce-practice-coordinator/scripts/package_case.py examples/HX-001/case.json --check
+python .agents/skills/osce-practice-coordinator/scripts/package_case.py examples/HX-001/case.json --out output/HX-001
+~~~
 
-匯出工具不連網、不呼叫模型、不自動開始語音，並拒絕覆寫既有輸出。它輸出考生指引、完整 Markdown 教案、語音演練包、YAML 與雜湊清單；**不輸出 Word**。此處使用的 `rules.practice.yaml` 是此公開發行版的教學預設快照；教師應依所在地、機構與現行測驗規範另行確認。
+--plan 計算配分建議，支援 history、communication、explanation。--check 只檢查病例，不寫檔。--out 產出考生指引、教師教案、語音 TXT、教案 YAML 和檔案雜湊清單。請選新資料夾，已有內容會停止。--rules 可另指定相容的規則檔。
 
-工具會在新的輸出資料夾使用中文檔名。若經審閱後要更新倉庫內的公開範例，請將 `考生指引.md`、`完整教案.md`、`語音演練包.txt`、`教案內容.yaml` 分別對應至 `candidate.md`、`lesson.md`、`voice-packet.txt`、`lesson.yaml`；`package-manifest.json` 用於核對原匯出結果，包含原始檔名。另需人工更新及逐頁檢查 `lesson.docx`，不能假定 Word 會自動同步。
+### 一次產出 Word 和結構報告
 
-三個技能必須同放在 `.agents/skills` 下：匯出工具會讀取相鄰 SP 和回饋技能的固定指令，才能建立自含的演練包。
+使用可信的本機 OSCE-development 目錄，需備妥對應站型的範本、rules.yaml、scripts 及該引擎的 Python 套件（含 python-docx）。將下列 ENGINE_PATH 換成實際路徑。工具將執行此目錄下的建置與驗證程式。套件未附正式範本。
 
-## 發行維護
+~~~text
+python .agents/skills/osce-practice-coordinator/scripts/package_case.py examples/COM-001/case.json --engine ENGINE_PATH --out output/COM-001
+~~~
 
-公開倉庫的技能和規則是供外部學生使用的發布快照。更新時，維護者應先同步檢查教案來源、版本、三套示範、規則數值與匯出測試，再以 Git 記錄發布版本。不要上傳任何可識別病人的原始資料。
+Word 版使用五大部分、五欄計分表和形成性考官提示。檢核失敗會停止交付。逐一檢視任何 WARN，另用 Word 查看每一頁，尤其是考生報告、跨頁評分列及 SP 對白。完整任務對應表、來源及整體等第錨點見同版教師 Markdown。
+
+### 審題時
+
+依 [1.1 病例格式](../.agents/skills/osce-practice-coordinator/references/case-format.md) 核對子行為與錨點是否一致。程式能檢查編號、數量和對應，無法判斷臨床邏輯或同義行為是否重複。對話中的病人提問上限只影響實際受提示後才出現的對應表現。
+
+每次修訂只改病例來源，再重匯出全部格式。勿將未完成的教師覆核、學生試跑或逐頁檢視標為完成。

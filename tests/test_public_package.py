@@ -33,6 +33,57 @@ class PublicPackageTests(unittest.TestCase):
             self.assertTrue(case['fictional'])
             self.assertEqual(case['rubric']['max_score'], 2 * len(case['rubric']['items']))
 
+    def test_blueprint_limits_for_all_permitted_sizes(self):
+        for kind in ('history', 'communication', 'explanation'):
+            for n in range(10, 16):
+                plan = packer.blueprint(kind, n, rules)
+                self.assertEqual(sum(plan['suggested_allocation'].values()), n)
+                self.assertEqual(plan['max_score'], 2 * n)
+                self.assertEqual(plan['main_min'], (n + 1) // 2)
+                self.assertEqual(plan['lqqopera_max'], n * 3 // 10 if kind == 'history' else 0)
+            for n in (9, 16):
+                with self.assertRaises(ValueError):
+                    packer.blueprint(kind, n, rules)
+
+    def test_unlinked_prompt_marker_is_rejected(self):
+        case = copy.deepcopy(cases['HX-001'])
+        case['rubric']['items'][0]['sp_prompted'] = True
+        with self.assertRaisesRegex(ValueError, 'sp_prompted'):
+            packer.validate_case(case, rules)
+
+    def test_new_case_requires_task_and_competency_coverage(self):
+        for field in ('task', 'competency'):
+            case = copy.deepcopy(cases['COM-001'])
+            for item in case['rubric']['items']:
+                item[field] = 1
+            with self.assertRaisesRegex(ValueError, 'Every ' + field):
+                packer.validate_case(case, rules)
+
+    def test_excess_sub_items_and_duplicate_anchors_are_rejected(self):
+        case = copy.deepcopy(cases['EXP-001'])
+        item = case['rubric']['items'][0]
+        item['sub_items'].append('額外子行為')
+        with self.assertRaisesRegex(ValueError, 'sub_items'):
+            packer.validate_case(case, rules)
+        item['sub_items'].pop()
+        item['anchors']['1'] = item['anchors']['2']
+        with self.assertRaisesRegex(ValueError, 'duplicate anchors'):
+            packer.validate_case(case, rules)
+
+    def test_candidate_view_rejects_internal_keys_next_to_chinese(self):
+        case = copy.deepcopy(cases['HX-001'])
+        case['candidate']['tasks'][0] = '依據（H02）詢問病人'
+        with self.assertRaisesRegex(ValueError, 'hidden references'):
+            packer.validate_case(case, rules)
+
+    def test_repeated_teachback_without_correction_is_rejected(self):
+        case = copy.deepcopy(cases['COM-001'])
+        for row in case['sp']['dialogue']:
+            if 'Teach-back' in row['frame']:
+                row['sp'] = '我還是這樣想。'
+        with self.assertRaisesRegex(ValueError, 'distinct initial and corrected'):
+            packer.validate_case(case, rules)
+
     def test_wrong_total_is_rejected(self):
         case = copy.deepcopy(cases['HX-001'])
         case['rubric']['max_score'] = 29
@@ -96,6 +147,7 @@ class PublicPackageTests(unittest.TestCase):
                 packer.export_case(source, ROOT / 'rules.practice.yaml', output)
                 for exported, committed in (
                     ('考生指引.md', 'candidate.md'),
+                    ('完整教案.md', 'lesson.md'),
                     ('語音演練包.txt', 'voice-packet.txt'),
                     ('教案內容.yaml', 'lesson.yaml'),
                 ):

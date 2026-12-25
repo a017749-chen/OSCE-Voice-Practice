@@ -8,6 +8,7 @@ candidate:
   - 向病人摘要並確認資訊
   notes:
   - 本站不評分身體檢查、診斷告知或治療處方。
+  - 本站無助理或模型。
   available_data: 下列生命徵象與主訴進站即可取得；沒有檢驗或影像可追加。其他病史由考生詢問。
   report:
     vitals: BP 122/76 mmHg、HR 78/min、RR 16/min、BT 36.7°C
@@ -31,7 +32,51 @@ sp:
   emotion: 擔心4/10；目前疼痛0/10
   manner: 神情稍擔憂，沒有冒汗、痛苦扭動或黃疸表演
   voice: 平常口語，語速正常，回答一至三短句
-  principles: 只按被問範圍回答，不主動問考點。開放問題可敘述對應範圍，不逐字關鍵字考驗。資料前後一致；結束後才回饋。
+  principles: '開場白「醫師，我這兩個月上腹會痛，想來問看看。」
+
+    只按被問範圍回答，不主動問考點。開放問題可敘述對應範圍，不逐字關鍵字考驗。資料前後一致；結束後才回饋。
+
+    未設定的資訊不可假設正常或陰性。只回答已被問到的部分。
+
+    初始擔心 4/10。學生探索擔憂並回應時降到 2/10，說『這樣我比較安心』；被忽略則維持 4/10，不突然哭泣或新增症狀。
+
+    檢查結果未提供時說『還沒做過這個檢查，我不清楚』；未設定的其他重要病史不可一律回答沒有，先說不確定；影響任務時暫停補資料。
+
+    固定事實（依詢問範圍分段揭露）
+
+    F01　詢問姓名、年齡或同意詢問 → 我叫林雅雯，46歲；可以，請問。
+
+    F02　開放敘述或詢問何時開始、頻率、最近一次 → 兩個月前第一次痛，這段時間總共三次；最近一次是昨天晚餐後，其他日子不痛。
+
+    F03　詢問位置、性質、放射 → 在右邊上腹，悶悶緊緊的，有時往右邊背部延伸。
+
+    F04　詢問持續時間、誘因、緩解或嚴重度 → 多在吃油膩餐點後出現，一次約一到兩小時，昨天約90分鐘；最痛6分，後來自己慢慢好，沒有特別姿勢能改善。現在不痛。
+
+    F05　詢問排便是否緩解、胸口灼熱或吞嚥 → 排便不會讓疼痛變好；沒有明顯火燒心或吞嚥困難。
+
+    F06　詢問發燒或寒顫 → 發作時沒有發燒，也沒有冷到發抖。
+
+    F07　詢問黃疸、尿色或糞便顏色 → 沒有眼白或皮膚變黃，尿沒有變茶色，大便也沒有變灰白。
+
+    F08　詢問噁心、嘔吐或飲食耐受 → 痛的時候有點噁心，但沒吐，現在吃喝都可以。
+
+    F09　詢問黑便、血便或吐血 → 沒有黑便、血便或吐血。
+
+    F10　詢問胸悶胸痛、呼吸或活動關聯 → 沒有胸痛、胸悶或喘，走路爬樓梯不會引起這個痛。
+
+    F11　詢問既往腸胃、肝膽病史與檢查 → 五年前醫師說過胃炎，沒做過胃鏡或腹部超音波，沒被診斷肝炎、膽結石或胰臟炎，沒有腹部手術。
+
+    F12　詢問藥物、保健品與過敏 → 沒有固定吃藥、止痛藥或保健品，沒有已知藥物過敏。
+
+    F13　詢問菸酒或工作與飲食 → 不抽菸，約一個月喝一罐啤酒。在餐飲店工作，常吃店裡比較油的便當，沒有突然大幅減重。
+
+    F14　詢問月經或懷孕可能 → 月經規律，上次月經兩週前，沒有延遲；有固定避孕，自己認為沒有懷孕，但未驗孕。
+
+    F15　詢問家族史 → 媽媽有過膽結石；沒有家人得肝癌或胃癌。
+
+    F16　探索想法、擔心與期待 → 我以為可能是肝不好，怕拖久了變嚴重；希望知道要做什麼檢查找原因。
+
+    F17　考生摘要並邀請核對 → 若摘要正確說『對，大概就是這樣』；如說持續疼痛兩個月則澄清兩個月只有三次，其餘按固定事實更正。'
   summary: 46歲林雅雯，兩個月三次右上腹間歇悶緊痛，油膩餐後出現，最近一次90分鐘後自行緩解；無感染、膽汁鬱積、出血或心肺症狀。擔心肝病。
   dialogue:
   - frame: 開場
@@ -78,6 +123,12 @@ checklist:
   main_construct: false
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 3
+  sub_items:
+  - 介紹角色
+  - 核對身分
+  - 取得同意
 - id: H02
   text: 釐清首發、發作次數及最近一次時點
   anchors:
@@ -91,6 +142,12 @@ checklist:
   main_construct: true
   lqqopera: true
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 首發時間
+  - 次數
+  - 最近一次發作
 - id: H03
   text: 釐清位置、性質及放射部位
   anchors:
@@ -104,6 +161,12 @@ checklist:
   main_construct: true
   lqqopera: true
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 位置
+  - 性質
+  - 放射
 - id: H04
   text: 釐清發作時間長度、餐食關聯及緩解方式
   anchors:
@@ -117,6 +180,12 @@ checklist:
   main_construct: true
   lqqopera: true
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 持續時間
+  - 與餐食關聯
+  - 緩解方式
 - id: H05
   text: 詢問發燒及寒顫作為感染警訊
   anchors:
@@ -130,6 +199,11 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 2
+  sub_items:
+  - 發燒
+  - 寒顫
 - id: H06
   text: 詢問黃疸、深色尿及灰白便
   anchors:
@@ -143,6 +217,12 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 2
+  sub_items:
+  - 黃疸
+  - 深色尿
+  - 灰白便
 - id: H07
   text: 詢問噁心、嘔吐及進食耐受
   anchors:
@@ -156,6 +236,12 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 噁心
+  - 嘔吐
+  - 進食耐受
 - id: H08
   text: 詢問黑便或血便及吐血
   anchors:
@@ -169,6 +255,11 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 黑便或血便
+  - 吐血
 - id: H09
   text: 詢問胸部不適、呼吸困難及活動關聯
   anchors:
@@ -182,6 +273,12 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 2
+  sub_items:
+  - 胸部不適
+  - 呼吸困難
+  - 活動關聯
 - id: H10
   text: 探索既往肝膽腸胃疾病及相關檢查
   anchors:
@@ -195,6 +292,11 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 相關疾病
+  - 先前檢查
 - id: H11
   text: 詢問用藥、保健品與藥物過敏
   anchors:
@@ -208,6 +310,12 @@ checklist:
   main_construct: false
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 用藥
+  - 保健品
+  - 過敏
 - id: H12
   text: 探索飲酒量、吸菸及飲食生活脈絡
   anchors:
@@ -221,6 +329,12 @@ checklist:
   main_construct: false
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 飲酒量與頻率
+  - 吸菸
+  - 飲食
 - id: H13
   text: 詢問末次月經並釐清懷孕可能
   anchors:
@@ -234,6 +348,11 @@ checklist:
   main_construct: false
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 1
+  sub_items:
+  - 末次月經
+  - 懷孕可能
 - id: H14
   text: 探索病人的疾病想法、擔憂及期待
   anchors:
@@ -247,6 +366,12 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 1
+  competency: 3
+  sub_items:
+  - 疾病想法
+  - 擔憂與回應
+  - 期待
 - id: H15
   text: 摘要時間型態與關鍵線索並邀請更正
   anchors:
@@ -263,3 +388,9 @@ checklist:
   main_construct: true
   lqqopera: false
   sp_prompted: false
+  task: 2
+  competency: 3
+  sub_items:
+  - 時間型態
+  - 關鍵線索
+  - 邀請更正
